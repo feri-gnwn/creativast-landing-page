@@ -14,10 +14,10 @@ export default function Footer({ content }: { content: SiteContent }) {
           rel="noreferrer"
           event="contact_click"
         >
-          LinkedIn ↗
+          LinkedIn
         </TrackedLink>
         <TrackedLink href={`mailto:${content.email}`} event="contact_click">
-          Email ↗
+          Email
         </TrackedLink>
         <TrackedLink
           href={content.whatsapp}
@@ -25,15 +25,15 @@ export default function Footer({ content }: { content: SiteContent }) {
           rel="noreferrer"
           event="contact_click"
         >
-          WhatsApp ↗
+          WhatsApp
         </TrackedLink>
         <a href={content.behance} target="_blank" rel="noreferrer">
-          Behance ↗
+          Behance
         </a>
       </div>
       <div className="footer-bottom">
-        <span>© 2025 Creativast</span>
-        <span>Dirancang dengan niat baik di Indonesia.</span>
+        <span>© 2026 Creativast</span>
+        <span>Dirancang dengan niat baik sepenuh hati.</span>
       </div>
     </footer>
   )

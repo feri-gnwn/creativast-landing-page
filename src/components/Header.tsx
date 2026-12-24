@@ -7,9 +7,10 @@ import CvDownloadButton from "./CvDownloadButton"
 import Logo from "./Logo"
 import { useScrolled } from "./useScrolled"
 
-export default function Header({ email }: { email: string }) {
+export default function Header({ whatsapp }: { whatsapp: string }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const scrolled = useScrolled(18)
+  const whatsappUrl = `${whatsapp}?text=${encodeURIComponent("Halo, ingin bekerja sama dengan Creativast")}`
 
   return (
     <header
@@ -37,7 +38,9 @@ export default function Header({ email }: { email: string }) {
       </button>
       <a
         className="header-cta"
-        href={`mailto:${email}`}
+        href={whatsappUrl}
+        target="_blank"
+        rel="noreferrer"
         onClick={() => trackEvent("contact_click")}
       >
         Mari bicara <span>↗</span>
@@ -60,7 +63,9 @@ export default function Header({ email }: { email: string }) {
           Download portfolio <span>04</span>
         </Link>
         <a
-          href={`mailto:${email}`}
+          href={whatsappUrl}
+          target="_blank"
+          rel="noreferrer"
           onClick={() => {
             setMenuOpen(false)
             trackEvent("contact_click")

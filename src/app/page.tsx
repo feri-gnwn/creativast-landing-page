@@ -77,7 +77,7 @@ export default async function HomePage() {
     <main>
       <JsonLd data={jsonLd} />
       <AnalyticsTracker event="page_view" />
-      <Header email={content.email} />
+      <Header whatsapp={content.whatsapp} />
       <section className="hero">
         <div className="hero-pattern" aria-hidden="true" />
         <div className="hero-content">
@@ -178,7 +178,7 @@ export default async function HomePage() {
         <p>{content.finalDescription}</p>
         <TrackedLink
           className="primary-cta primary-cta--dark"
-          href={`mailto:${content.email}?subject=Kolaborasi dengan Creativast`}
+          href={`${content.whatsapp}?text=Halo, ingin bekerja sama dengan Creativast`}
           event="contact_click"
         >
           Mulai percakapan <span>↗</span>
