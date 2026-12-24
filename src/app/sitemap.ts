@@ -1,30 +1,33 @@
 import type { MetadataRoute } from "next"
 import { getSiteContent } from "@/lib/content-server"
+import { absoluteUrl } from "@/lib/site"
 
-const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://creativast.vercel.app"
-).replace(/\/+$/, "")
+function toDate(value?: string): Date {
+  if (!value) return new Date()
+  const parsed = new Date(value)
+  return Number.isNaN(parsed.getTime()) ? new Date() : parsed
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const content = await getSiteContent()
-  const now = new Date()
+  const siteLastModified = toDate(content.updatedAt)
 
   return [
     {
-      url: `${siteUrl}/`,
-      lastModified: now,
+      url: absoluteUrl("/"),
+      lastModified: siteLastModified,
       changeFrequency: "weekly",
       priority: 1,
     },
     {
-      url: `${siteUrl}/portfolio`,
-      lastModified: now,
+      url: absoluteUrl("/portfolio"),
+      lastModified: siteLastModified,
       changeFrequency: "monthly",
       priority: 0.7,
     },
     ...content.projects.map((project) => ({
-      url: `${siteUrl}/work/${project.slug}`,
-      lastModified: now,
+      url: absoluteUrl(`/work/${project.slug}`),
+      lastModified: toDate(project.updatedAt ?? content.updatedAt),
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),

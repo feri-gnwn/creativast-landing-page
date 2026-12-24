@@ -1,8 +1,5 @@
 import type { MetadataRoute } from "next"
-
-const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://creativast.vercel.app"
-).replace(/\/+$/, "")
+import { absoluteUrl } from "@/lib/site"
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -11,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/dashboard", "/api/"],
     },
-    sitemap: `${siteUrl}/sitemap.xml`,
+    sitemap: absoluteUrl("/sitemap.xml"),
   }
 }

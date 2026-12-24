@@ -34,6 +34,7 @@ type SiteSettingsRow = {
   cv_file_name: string
   cv_storage_path?: string
   cv_updated_at?: string | null
+  updated_at?: string
 }
 
 type ProjectRow = {
@@ -49,6 +50,7 @@ type ProjectRow = {
   impact: string
   visual_theme: string
   images: unknown
+  updated_at?: string
 }
 
 function normalizeImages(value: unknown): ProjectImage[] {
@@ -82,6 +84,7 @@ function mapProjectRow(row: ProjectRow, index: number): Project {
       row.visual_theme ||
       PROJECT_VISUAL_THEMES[index % PROJECT_VISUAL_THEMES.length],
     images: normalizeImages(row.images),
+    updatedAt: row.updated_at,
   }
 }
 
@@ -151,6 +154,7 @@ export async function fetchSiteContentUncached(): Promise<SiteContent> {
       behance: settings.behance || defaultContent.behance,
       cvFileName: settings.cv_file_name ?? "",
       projects,
+      updatedAt: settings.updated_at,
     }
   } catch {
     return defaultContent

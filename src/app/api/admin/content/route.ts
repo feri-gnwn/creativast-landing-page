@@ -29,6 +29,7 @@ export async function PUT(request: Request) {
     const saved = await saveSiteContentToDb(body as SiteContent)
     revalidateTag("site-content")
     revalidatePath("/", "layout")
+    revalidatePath("/sitemap.xml")
     return NextResponse.json({ content: saved })
   } catch (error) {
     return NextResponse.json(

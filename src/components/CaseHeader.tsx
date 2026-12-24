@@ -1,18 +1,11 @@
 "use client"
 
 import Link from "next/link"
-import { useEffect, useState } from "react"
 import Logo from "./Logo"
+import { useScrolled } from "./useScrolled"
 
 export default function CaseHeader() {
-  const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    const updateHeader = () => setScrolled(window.scrollY > 18)
-    updateHeader()
-    window.addEventListener("scroll", updateHeader, { passive: true })
-    return () => window.removeEventListener("scroll", updateHeader)
-  }, [])
+  const scrolled = useScrolled(18)
 
   return (
     <header className={`case-header ${scrolled ? "header--scrolled" : ""}`}>

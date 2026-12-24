@@ -1,7 +1,13 @@
 import Image from "next/image"
 import { projectImageUrl, type Project } from "@/lib/content"
 
-export default function ProjectVisual({ project }: { project: Project }) {
+export default function ProjectVisual({
+  project,
+  priority = false,
+}: {
+  project: Project
+  priority?: boolean
+}) {
   const cover = project.images?.[0]
   const coverSrc = cover ? projectImageUrl(cover.path) : ""
 
@@ -17,6 +23,7 @@ export default function ProjectVisual({ project }: { project: Project }) {
             src={coverSrc}
             alt={cover.caption || project.title}
             fill
+            priority={priority}
             sizes="(max-width: 960px) 100vw, 50vw"
             style={{ objectFit: "cover" }}
           />

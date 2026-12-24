@@ -1,18 +1,81 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import AnalyticsTracker from "@/components/AnalyticsTracker"
 import Footer from "@/components/Footer"
 import Header from "@/components/Header"
+import JsonLd from "@/components/JsonLd"
 import Principles from "@/components/Principles"
 import ProjectVisual from "@/components/ProjectVisual"
 import SectionLabel from "@/components/SectionLabel"
 import TrackedLink from "@/components/TrackedLink"
 import { getSiteContent } from "@/lib/content-server"
+import {
+  absoluteUrl,
+  DEFAULT_SEO_DESCRIPTION,
+  DEFAULT_SEO_TITLE,
+  getSiteUrl,
+  SITE_NAME,
+} from "@/lib/site"
+
+export async function generateMetadata(): Promise<Metadata> {
+  const content = await getSiteContent()
+  const description = content.heroDescription || DEFAULT_SEO_DESCRIPTION
+
+  return {
+    title: DEFAULT_SEO_TITLE,
+    description,
+    alternates: {
+      canonical: "/",
+    },
+    openGraph: {
+      title: DEFAULT_SEO_TITLE,
+      description,
+      url: "/",
+      type: "website",
+      locale: "id_ID",
+      siteName: SITE_NAME,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: DEFAULT_SEO_TITLE,
+      description,
+    },
+  }
+}
 
 export default async function HomePage() {
   const content = await getSiteContent()
+  const siteUrl = getSiteUrl()
+  const sameAs = [content.linkedin, content.behance].filter(
+    (url) => url && (url.startsWith("https://") || url.startsWith("http://")),
+  )
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": absoluteUrl("/#website"),
+        url: siteUrl,
+        name: SITE_NAME,
+        description: content.heroDescription || DEFAULT_SEO_DESCRIPTION,
+        inLanguage: "id-ID",
+      },
+      {
+        "@type": "Person",
+        "@id": absoluteUrl("/#person"),
+        name: SITE_NAME,
+        jobTitle: "Product Designer",
+        url: siteUrl,
+        email: content.email ? `mailto:${content.email}` : undefined,
+        sameAs: sameAs.length > 0 ? sameAs : undefined,
+      },
+    ],
+  }
 
   return (
     <main>
+      <JsonLd data={jsonLd} />
       <AnalyticsTracker event="page_view" />
       <Header email={content.email} />
       <section className="hero">

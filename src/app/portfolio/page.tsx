@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: "Portfolio PDF",
   description:
     "Versi cetak landscape dari studi kasus pilihan Creativast.",
+  alternates: {
+    canonical: "/portfolio",
+  },
 }
 
 export default async function PortfolioPage() {

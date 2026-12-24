@@ -1,12 +1,17 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google"
 import type { ReactNode } from "react"
+import {
+  DEFAULT_SEO_DESCRIPTION,
+  DEFAULT_SEO_TITLE,
+  getSiteUrl,
+  SITE_NAME,
+} from "@/lib/site"
 import "./globals.css"
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
-  style: ["normal", "italic"],
   variable: "--font-plus-jakarta-sans",
   display: "swap",
 })
@@ -18,16 +23,35 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 })
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://creativast.vercel.app"
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim()
+
+export const viewport: Viewport = {
+  themeColor: "#173f5f",
+  width: "device-width",
+  initialScale: 1,
+}
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "Creativast",
-    template: "%s | Creativast",
+    default: DEFAULT_SEO_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "Showcase your design expertise and problem-solving skills with a professional portfolio that highlights your leadership and collaborative projects.",
+  description: DEFAULT_SEO_DESCRIPTION,
+  keywords: [
+    "Creativast",
+    "Product Designer",
+    "UI/UX Designer Indonesia",
+    "Portofolio Product Design",
+    "Information Architecture",
+    "Design Systems",
+    "Problem Solver",
+  ],
+  authors: [{ name: SITE_NAME }],
+  creator: SITE_NAME,
+  alternates: {
+    canonical: "/",
+  },
   icons: {
     icon: [
       { url: "/assets/d1986.svg" },
@@ -36,23 +60,30 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: "Creativast",
-    description:
-      "Product design with clarity, integrity, and purposeful impact.",
+    title: DEFAULT_SEO_TITLE,
+    description: DEFAULT_SEO_DESCRIPTION,
+    url: "/",
     type: "website",
     locale: "id_ID",
-    siteName: "Creativast",
+    siteName: SITE_NAME,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Creativast",
-    description:
-      "Product design with clarity, integrity, and purposeful impact.",
+    title: DEFAULT_SEO_TITLE,
+    description: DEFAULT_SEO_DESCRIPTION,
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
+  verification: googleVerification ? { google: googleVerification } : undefined,
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {

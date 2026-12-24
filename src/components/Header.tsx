@@ -1,21 +1,15 @@
 "use client"
 
 import Link from "next/link"
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { trackEvent } from "@/lib/api-client"
 import CvDownloadButton from "./CvDownloadButton"
 import Logo from "./Logo"
+import { useScrolled } from "./useScrolled"
 
 export default function Header({ email }: { email: string }) {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    const updateHeader = () => setScrolled(window.scrollY > 18)
-    updateHeader()
-    window.addEventListener("scroll", updateHeader, { passive: true })
-    return () => window.removeEventListener("scroll", updateHeader)
-  }, [])
+  const scrolled = useScrolled(18)
 
   return (
     <header

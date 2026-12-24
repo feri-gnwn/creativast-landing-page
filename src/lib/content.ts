@@ -17,6 +17,7 @@ export type Project = {
   impact: string
   className: string
   images?: ProjectImage[]
+  updatedAt?: string
 }
 
 export type SiteContent = {
@@ -38,6 +39,7 @@ export type SiteContent = {
   behance: string
   cvFileName: string
   projects: Project[]
+  updatedAt?: string
 }
 
 export const ALLOWED_ANALYTICS_EVENTS = [
