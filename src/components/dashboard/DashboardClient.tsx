@@ -3,6 +3,13 @@
 import Link from "next/link"
 import { useEffect, useState, type ChangeEvent } from "react"
 import {
+  IconArrowDown,
+  IconArrowRight,
+  IconArrowUp,
+  IconArrowUpRight,
+  IconPlus,
+} from "@/components/Icons"
+import {
   deleteProjectImage,
   fetchAnalytics,
   saveContent,
@@ -343,7 +350,7 @@ export default function DashboardClient({
             target="_blank"
             rel="noreferrer"
           >
-            Lihat portfolio ↗
+            Lihat portfolio <IconArrowUpRight size={13} />
           </Link>
           <button
             type="button"
@@ -355,7 +362,7 @@ export default function DashboardClient({
         </nav>
         <div className="sidebar-bottom">
           <Link href="/" target="_blank" rel="noreferrer">
-            Lihat portfolio ↗
+            Lihat portfolio <IconArrowUpRight size={13} />
           </Link>
           <button type="button" onClick={onLogout}>
             Keluar
@@ -474,7 +481,10 @@ export default function DashboardClient({
                       key={item}
                       onClick={() => setTab(item)}
                     >
-                      Edit {item} <span>→</span>
+                      Edit {item}{" "}
+                      <span>
+                        <IconArrowRight size={14} />
+                      </span>
                     </button>
                   ),
                 )}
@@ -574,7 +584,8 @@ export default function DashboardClient({
                 </p>
               </div>
               <button type="button" onClick={addProject}>
-                + Tambah proyek
+                <IconPlus size={14} />
+                <span>Tambah proyek</span>
               </button>
             </div>
             {draft.projects.map((project, index) => (
@@ -596,7 +607,7 @@ export default function DashboardClient({
                       onClick={() => moveProject(index, -1)}
                       aria-label="Pindahkan proyek ke atas"
                     >
-                      ↑
+                      <IconArrowUp size={14} />
                     </button>
                     <button
                       type="button"
@@ -604,14 +615,14 @@ export default function DashboardClient({
                       onClick={() => moveProject(index, 1)}
                       aria-label="Pindahkan proyek ke bawah"
                     >
-                      ↓
+                      <IconArrowDown size={14} />
                     </button>
                     <a
                       href={`/work/${project.slug}`}
                       target="_blank"
                       rel="noreferrer"
                     >
-                      Preview ↗
+                      Preview <IconArrowUpRight size={13} />
                     </a>
                     <button
                       className="project-delete"

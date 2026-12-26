@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { IconArrowLeft, IconArrowUpRight } from "@/components/Icons"
 import Logo from "@/components/Logo"
 import SectionLabel from "@/components/SectionLabel"
 
@@ -8,7 +9,8 @@ export default function NotFound() {
       <header className="case-header">
         <Logo />
         <Link className="back-link" href="/">
-          ← Kembali ke beranda
+          <IconArrowLeft size={14} />
+          <span>Kembali ke beranda</span>
         </Link>
       </header>
       <section className="final-cta" style={{ paddingTop: "180px", paddingBottom: "140px" }}>
@@ -19,7 +21,10 @@ export default function NotFound() {
           untuk melihat karya terbaru.
         </p>
         <Link className="primary-cta primary-cta--dark" href="/">
-          Kembali ke beranda <span>↗</span>
+          Kembali ke beranda{" "}
+          <span>
+            <IconArrowUpRight size={18} />
+          </span>
         </Link>
       </section>
     </main>

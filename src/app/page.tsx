@@ -3,6 +3,7 @@ import Link from "next/link"
 import AnalyticsTracker from "@/components/AnalyticsTracker"
 import Footer from "@/components/Footer"
 import Header from "@/components/Header"
+import { IconArrowDown, IconArrowUpRight } from "@/components/Icons"
 import JsonLd from "@/components/JsonLd"
 import Principles from "@/components/Principles"
 import ProjectVisual from "@/components/ProjectVisual"
@@ -88,7 +89,10 @@ export default async function HomePage() {
           </h1>
           <p className="hero-copy">{content.heroDescription}</p>
           <a className="primary-cta" href="#karya">
-            Lihat proses saya <span>↓</span>
+            Lihat proses saya{" "}
+            <span>
+              <IconArrowDown size={18} />
+            </span>
           </a>
         </div>
         <div className="hero-note">
@@ -159,7 +163,10 @@ export default async function HomePage() {
                 <h3>{project.title}</h3>
                 <p className="project-summary">{project.summary}</p>
                 <span className="project-link">
-                  Lihat studi kasus <i>↗</i>
+                  Lihat studi kasus{" "}
+                  <i>
+                    <IconArrowUpRight size={14} />
+                  </i>
                 </span>
               </div>
             </Link>
@@ -178,10 +185,15 @@ export default async function HomePage() {
         <p>{content.finalDescription}</p>
         <TrackedLink
           className="primary-cta primary-cta--dark"
-          href={`${content.whatsapp}?text=Halo, ingin bekerja sama dengan Creativast`}
+          href={`${content.whatsapp}?text=${encodeURIComponent("Halo, ingin bekerja sama dengan Creativast")}`}
+          target="_blank"
+          rel="noreferrer"
           event="contact_click"
         >
-          Mulai percakapan <span>↗</span>
+          Mulai percakapan{" "}
+          <span>
+            <IconArrowUpRight size={18} />
+          </span>
         </TrackedLink>
       </section>
 

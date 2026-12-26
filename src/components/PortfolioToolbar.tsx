@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { trackEvent } from "@/lib/api-client"
+import { IconArrowLeft } from "./Icons"
 
 export default function PortfolioToolbar() {
   function printPortfolio() {
@@ -11,8 +12,14 @@ export default function PortfolioToolbar() {
 
   return (
     <div className="portfolio-toolbar">
-      <Link href="/">← Kembali</Link>
-      <p>Atur tujuan printer ke “Save as PDF” dan pilih Landscape.</p>
+      <Link href="/">
+        <IconArrowLeft size={14} />
+        <span>Kembali</span>
+      </Link>
+      <p>
+        Atur tujuan ke “Save as PDF” dan pilih Landscape (tautan tiap proyek
+        dapat diklik).
+      </p>
       <button type="button" onClick={printPortfolio}>
         Download PDF landscape
       </button>

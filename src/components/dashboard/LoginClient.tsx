@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { useState, type FormEvent } from "react"
+import { IconArrowLeft, IconArrowRight } from "@/components/Icons"
 import Logo from "@/components/Logo"
 import SectionLabel from "@/components/SectionLabel"
 import { createBrowserSupabaseClient } from "@/lib/supabase/client"
@@ -67,7 +68,8 @@ export default function LoginClient({
       </div>
       <div className="login-panel">
         <Link className="back-link" href="/">
-          ← Kembali ke portfolio
+          <IconArrowLeft size={14} />
+          <span>Kembali ke portfolio</span>
         </Link>
         <form className="login-form" onSubmit={handleSubmit}>
           <div className="login-mark">
@@ -109,11 +111,17 @@ export default function LoginClient({
             type="submit"
             disabled={busy || !supabaseConfigured}
           >
-            {busy ? "Memproses…" : "Masuk dengan aman →"}
+            {busy ? (
+              "Memproses…"
+            ) : (
+              <>
+                Masuk dengan aman <IconArrowRight size={16} />
+              </>
+            )}
           </button>
           <p className="security-note">
             Akses diverifikasi server menggunakan Supabase Auth SSR dan{" "}
-            <code>ADMIN_EMAIL</code>.
+            <strong>ADMIN_EMAIL</strong>.
           </p>
         </form>
       </div>

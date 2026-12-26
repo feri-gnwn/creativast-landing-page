@@ -6,6 +6,7 @@ import CaseEvidenceGallery, {
 } from "@/components/CaseEvidenceGallery"
 import CaseHeader from "@/components/CaseHeader"
 import Footer from "@/components/Footer"
+import { IconArrowUpRight } from "@/components/Icons"
 import JsonLd from "@/components/JsonLd"
 import ProjectVisual from "@/components/ProjectVisual"
 import SectionLabel from "@/components/SectionLabel"
@@ -198,7 +199,10 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           href={`mailto:${content.email}?subject=Diskusi studi kasus ${project.title}`}
           event="contact_click"
         >
-          Mulai percakapan <span>↗</span>
+          Mulai percakapan{" "}
+          <span>
+            <IconArrowUpRight size={18} />
+          </span>
         </TrackedLink>
       </section>
 

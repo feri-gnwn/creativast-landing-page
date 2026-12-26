@@ -4,6 +4,7 @@ import Link from "next/link"
 import { useState } from "react"
 import { trackEvent } from "@/lib/api-client"
 import CvDownloadButton from "./CvDownloadButton"
+import { IconArrowUpRight } from "./Icons"
 import Logo from "./Logo"
 import { useScrolled } from "./useScrolled"
 
@@ -43,7 +44,10 @@ export default function Header({ whatsapp }: { whatsapp: string }) {
         rel="noreferrer"
         onClick={() => trackEvent("contact_click")}
       >
-        Mari bicara <span>↗</span>
+        Mari bicara{" "}
+        <span>
+          <IconArrowUpRight size={15} />
+        </span>
       </a>
       <nav
         className={`mobile-nav ${menuOpen ? "mobile-nav--open" : ""}`}
@@ -71,7 +75,10 @@ export default function Header({ whatsapp }: { whatsapp: string }) {
             trackEvent("contact_click")
           }}
         >
-          Hubungi saya <span>↗</span>
+          Hubungi saya{" "}
+          <span>
+            <IconArrowUpRight size={15} />
+          </span>
         </a>
       </nav>
     </header>

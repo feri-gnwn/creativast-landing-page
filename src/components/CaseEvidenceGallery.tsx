@@ -1,7 +1,7 @@
 "use client"
 
-import Image from "next/image"
 import { useCallback, useEffect, useRef, useState } from "react"
+import { IconClose } from "./Icons"
 
 export type GalleryImage = {
   src: string
@@ -18,12 +18,10 @@ export default function CaseEvidenceGallery({
   projectTitle: string
 }) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
-  const [zoomed, setZoomed] = useState(false)
   const closeBtnRef = useRef<HTMLButtonElement>(null)
 
   const close = useCallback(() => {
     setActiveIndex(null)
-    setZoomed(false)
   }, [])
 
   const showPrev = useCallback(() => {
@@ -31,7 +29,6 @@ export default function CaseEvidenceGallery({
       if (current === null || images.length <= 1) return current
       return (current - 1 + images.length) % images.length
     })
-    setZoomed(false)
   }, [images.length])
 
   const showNext = useCallback(() => {
@@ -39,7 +36,6 @@ export default function CaseEvidenceGallery({
       if (current === null || images.length <= 1) return current
       return (current + 1) % images.length
     })
-    setZoomed(false)
   }, [images.length])
 
   useEffect(() => {
@@ -70,122 +66,54 @@ export default function CaseEvidenceGallery({
 
   return (
     <>
-      <div className="case-evidence-grid">
+      <div
+        className="case-evidence-stack"
+        aria-label={`Galeri ${projectTitle}`}
+      >
         {images.map((image, index) => (
-          <figure key={image.src}>
-            <button
-              type="button"
-              className="case-evidence-trigger"
-              onClick={() => {
-                setZoomed(false)
-                setActiveIndex(index)
-              }}
-              aria-label={`Lihat detail gambar ${index + 1}: ${image.caption || image.name}`}
-            >
-              <Image
-                src={image.src}
-                alt={image.alt}
-                width={1600}
-                height={900}
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
-              <span className="case-evidence-badge" aria-hidden="true">
-                Lihat detail ↗
-              </span>
-            </button>
-            <figcaption>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              {image.caption || image.name}
-            </figcaption>
-          </figure>
+          <button
+            key={image.src}
+            type="button"
+            className="case-evidence-slide"
+            onClick={() => setActiveIndex(index)}
+            aria-label={`Perbesar gambar ${index + 1}: ${image.caption || image.name}`}
+          >
+            <img
+              src={image.src}
+              alt={image.alt}
+              loading={index === 0 ? "eager" : "lazy"}
+              decoding="async"
+            />
+          </button>
         ))}
       </div>
 
-      {active && activeIndex !== null && (
+      {active && (
         <div
           className="case-lightbox"
           role="dialog"
           aria-modal="true"
-          aria-label={`Detail visual ${projectTitle}`}
+          aria-label={active.alt}
           onClick={close}
         >
-          <div
-            className="case-lightbox-dialog"
-            onClick={(event) => event.stopPropagation()}
+          <button
+            ref={closeBtnRef}
+            type="button"
+            className="case-lightbox-close"
+            aria-label="Tutup foto"
+            onClick={(event) => {
+              event.stopPropagation()
+              close()
+            }}
           >
-            <div className="case-lightbox-topbar">
-              <div className="case-lightbox-meta">
-                <span className="case-lightbox-counter">
-                  {String(activeIndex + 1).padStart(2, "0")} /{" "}
-                  {String(images.length).padStart(2, "0")}
-                </span>
-                <span className="case-lightbox-title">{projectTitle}</span>
-              </div>
-              <div className="case-lightbox-actions">
-                <button
-                  type="button"
-                  onClick={() => setZoomed((current) => !current)}
-                >
-                  {zoomed ? "Fit layar" : "Perbesar"}
-                </button>
-                <a href={active.src} target="_blank" rel="noreferrer">
-                  Buka asli ↗
-                </a>
-                <button
-                  ref={closeBtnRef}
-                  type="button"
-                  className="case-lightbox-close"
-                  aria-label="Tutup pratinjau"
-                  onClick={close}
-                >
-                  Tutup ✕
-                </button>
-              </div>
-            </div>
-
-            <div className="case-lightbox-body">
-              {images.length > 1 && (
-                <button
-                  type="button"
-                  className="case-lightbox-nav case-lightbox-nav--prev"
-                  aria-label="Gambar sebelumnya"
-                  onClick={showPrev}
-                >
-                  ←
-                </button>
-              )}
-              <div
-                className={`case-lightbox-stage ${
-                  zoomed ? "case-lightbox-stage--zoomed" : ""
-                }`}
-              >
-                {/* Native img preserves exact natural aspect ratio inside lightbox */}
-                <img
-                  src={active.src}
-                  alt={active.alt}
-                  onClick={() => setZoomed((current) => !current)}
-                />
-              </div>
-              {images.length > 1 && (
-                <button
-                  type="button"
-                  className="case-lightbox-nav case-lightbox-nav--next"
-                  aria-label="Gambar berikutnya"
-                  onClick={showNext}
-                >
-                  →
-                </button>
-              )}
-            </div>
-
-            <div className="case-lightbox-footer">
-              <p>{active.caption || active.name}</p>
-              <span className="case-lightbox-hint">
-                {images.length > 1 ? "← / → navigasi · " : ""}Klik gambar untuk
-                zoom · Esc tutup
-              </span>
-            </div>
-          </div>
+            <IconClose size={20} />
+          </button>
+          <img
+            className="case-lightbox-image"
+            src={active.src}
+            alt={active.alt}
+            onClick={(event) => event.stopPropagation()}
+          />
         </div>
       )}
     </>
